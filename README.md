@@ -19,12 +19,22 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 - Menggunakan data statis (tanpa backend)
 - Menyertakan screenshot dan penjelasan kode pada setiap halaman aplikasi
 
+Ketentuan khusus:
+- Setiap AppBar wajib menggunakan nama panggilan **"Una"**
+- Halaman yang dibuat:
+  - Login  
+  - Registrasi  
+  - List Produk  
+  - Detail Produk  
+  - Tambah Produk  
+  - Ubah Produk  
+  - Delete Produk (UI only)
+- Menggunakan data statis (tanpa backend API)
+- Dokumentasi berisi **screenshots + penjelasan**
+
 ---
 
 # 🧩 1. Halaman Login (`login_page.dart`)
-
-![Screenshot Login Una](assets/Login-Screenshot%202025-11-24.png)
-
 ### Penjelasan
 - Menggunakan `StatefulWidget` untuk validasi form.
 - Terdapat 2 input:
@@ -33,11 +43,12 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 - Tombol **Login** akan memanggil `validate()` dari `_formKey`.
 - AppBar menggunakan judul **"Login Una"**.
 
+⚠️ **Catatan:**  
+Tampilan Login belum ditampilkan karena modul selanjutnya akan menghubungkannya dengan API.
+
 ---
 
 # 🧩 2. Halaman Registrasi (`registrasi_page.dart`)
-
-![Screenshot Registrasi Una](assets/Registrasi-Screenshot%202025-11-24.png)
 
 ### Penjelasan
 - Input yang tersedia:
@@ -48,11 +59,15 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 - Semua input divalidasi dengan `Form` + `_formKey`.
 - AppBar: **"Registrasi Una"**
 
+⚠️ **Catatan:**  
+Tampilan Registrasi juga belum ditampilkan karena akan dikonfigurasi menggunakan API.
+
 ---
+
 
 # 🧩 3. Halaman List Produk (`produk_page.dart`)
 
-![Screenshot List Produk Una](assets/List-Screenshot%202025-11-24.png)
+![Screenshot List Produk Una](assets/List-Screenshot%202025-11-24%20211237.png)
 
 ### Penjelasan
 - Menampilkan daftar produk menggunakan `ListView`.
@@ -67,10 +82,10 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 # 🧩 4. Halaman Tambah Produk & Ubah Produk (`produk_form.dart`)
 
 ### 🟦 Tampilan Tambah Produk  
-![Tambah Produk](assets/Tambah-Screenshot%202025-11-24.png)
+![Tambah Produk](assets/Tambah-Screenshot%202025-11-24%20211252.png)
 
 ### 🟧 Tampilan Ubah Produk  
-![Ubah Produk](assets/Ubah-Screenshot%202025-11-24.png)
+![Ubah Produk](assets/Ubah-Screenshot%202025-11-24%20211320.png )
 
 ### Penjelasan
 - Satu halaman digunakan untuk:
@@ -89,7 +104,7 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 
 # 🧩 5. Halaman Detail Produk (`produk_detail.dart`)
 
-![Detail Produk](assets/Detail-Screenshot%202025-11-24.png)
+![Detail Produk](assets/Detail-Screenshot%202025-11-24%20211305.png)
 
 ### Penjelasan
 - Menampilkan detail:
@@ -99,5 +114,20 @@ Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan
 - Tombol:
   - **EDIT** (warna hijau) → membuka form edit
   - **DELETE** (warna merah) → memunculkan dialog konfirmasi
-- Layout, jarak komponen, dan warna tombol dibuat **sama dengan modul**.
+- Layout dibuat mengikuti modul:
+  - Jarak antar widget  
+  - Warna tombol  
+  - Bentuk kotak 
 
+# 🧩 6. Tampilan Delete Produk (Konfirmasi Hapus)
+
+![Delete Produk](assets/Delete-Screenshot%202025-11-24%20211330.png)
+
+### Penjelasan  
+- Ketika tombol **DELETE** ditekan, muncul dialog konfirmasi (`AlertDialog`).
+- Terdapat dua opsi:
+  - **Ya** → kembali ke List Produk  
+  - **Batal** → menutup dialog  
+- Fitur delete masih UI-only (belum menghapus data secara real karena belum menggunakan database/API).
+
+---
