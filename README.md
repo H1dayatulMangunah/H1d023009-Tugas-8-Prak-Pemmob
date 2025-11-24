@@ -3,7 +3,7 @@
 
 ---
 
-# 👤 Identitas
+# 👤 Identitas  
 **Nama:** Hidayatul Mangunah  
 **NIM:** H1D023009  
 **Shift KRS:** F  
@@ -11,14 +11,13 @@
 
 ---
 
-# 📌 Deskripsi Singkat
-Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter.  
-Aplikasi dibuat berdasarkan modul praktikum Pemrograman Mobile Pertemuan 10, dengan tambahan syarat:
+# 📌 Deskripsi Singkat  
+Tugas ini merupakan implementasi **CRUD Produk** menggunakan Flutter berdasarkan modul Tokokita, dengan ketentuan khusus:
 
-- Setiap AppBar diberi nama panggilan **"Una"**  
-- Membuat halaman Login, Registrasi, List Produk, Detail Produk, dan Form Tambah/Ubah Produk  
-- Menggunakan data statis (belum terhubung API) sesuai modul  
-- Menyertakan **screenshots** dan **penjelasan kode setiap halaman**
+- Setiap AppBar wajib menggunakan nama panggilan **"Una"**
+- Membuat halaman Login, Registrasi, List Produk, Detail Produk, Tambah Produk, dan Ubah Produk
+- Menggunakan data statis (tanpa backend)
+- Menyertakan screenshot dan penjelasan kode pada setiap halaman aplikasi
 
 ---
 
@@ -26,13 +25,13 @@ Aplikasi dibuat berdasarkan modul praktikum Pemrograman Mobile Pertemuan 10, den
 
 ![Screenshot Login Una](assets/Login-Screenshot%202025-11-24.png)
 
-### **Penjelasan**
-- Menggunakan `StatefulWidget` karena ada validasi form.
-- Input terdiri dari:
-  - Email → `TextFormField` dengan validasi tidak boleh kosong.
-  - Password → `TextFormField` dengan `obscureText: true`.
-- Tombol **Login** menjalankan validasi melalui `_formKey.currentState!.validate()`.
-- AppBar menggunakan judul **“Login Una”**.
+### Penjelasan
+- Menggunakan `StatefulWidget` untuk validasi form.
+- Terdapat 2 input:
+  - **Email** (`TextFormField`) → wajib diisi
+  - **Password** (`TextFormField`) → disembunyikan dengan `obscureText`
+- Tombol **Login** akan memanggil `validate()` dari `_formKey`.
+- AppBar menggunakan judul **"Login Una"**.
 
 ---
 
@@ -40,15 +39,14 @@ Aplikasi dibuat berdasarkan modul praktikum Pemrograman Mobile Pertemuan 10, den
 
 ![Screenshot Registrasi Una](assets/Registrasi-Screenshot%202025-11-24.png)
 
-### **Penjelasan**
-- Terdiri dari empat input:
+### Penjelasan
+- Input yang tersedia:
   - Nama
-  - Email (dengan regex validasi format)
+  - Email (regex validasi format)
   - Password
-  - Konfirmasi password (harus sama dengan password)
-- Menggunakan `Form` + `_formKey` untuk validasi.
-- Tombol **Registrasi** hanya menampilkan validasi (UI-only).
-- AppBar berjudul **“Registrasi Una”**.
+  - Konfirmasi password
+- Semua input divalidasi dengan `Form` + `_formKey`.
+- AppBar: **"Registrasi Una"**
 
 ---
 
@@ -56,12 +54,50 @@ Aplikasi dibuat berdasarkan modul praktikum Pemrograman Mobile Pertemuan 10, den
 
 ![Screenshot List Produk Una](assets/List-Screenshot%202025-11-24.png)
 
-### **Penjelasan**
-- Menampilkan daftar produk menggunakan:
-  ```dart
-  ListView(
-    children: [
-      ItemProduk(produk: Produk(...)),
-      ...
-    ]
-  )
+### Penjelasan
+- Menampilkan daftar produk menggunakan `ListView`.
+- Setiap item menggunakan widget `ItemProduk`.
+- Saat item ditekan → membuka halaman **Detail Produk**.
+- AppBar berjudul **"List Produk Una"**.
+- Ada tombol `+` untuk menambah produk.
+- Menu `Logout` tersedia di Drawer.
+
+---
+
+# 🧩 4. Halaman Tambah Produk & Ubah Produk (`produk_form.dart`)
+
+### 🟦 Tampilan Tambah Produk  
+![Tambah Produk](assets/Tambah-Screenshot%202025-11-24.png)
+
+### 🟧 Tampilan Ubah Produk  
+![Ubah Produk](assets/Ubah-Screenshot%202025-11-24.png)
+
+### Penjelasan
+- Satu halaman digunakan untuk:
+  - **Tambah Produk** → AppBar: *TAMBAH PRODUK UNA*
+  - **Ubah Produk** → AppBar: *UBAH PRODUK UNA*
+- Field yang diisi:
+  - Kode Produk
+  - Nama Produk
+  - Harga Produk
+- Tombol simpan/ubah tampil sesuai modul:
+  - Bentuk kotak
+  - Warna abu-abu
+  - Teks hitam
+
+---
+
+# 🧩 5. Halaman Detail Produk (`produk_detail.dart`)
+
+![Detail Produk](assets/Detail-Screenshot%202025-11-24.png)
+
+### Penjelasan
+- Menampilkan detail:
+  - Kode Produk
+  - Nama Produk
+  - Harga Produk
+- Tombol:
+  - **EDIT** (warna hijau) → membuka form edit
+  - **DELETE** (warna merah) → memunculkan dialog konfirmasi
+- Layout, jarak komponen, dan warna tombol dibuat **sama dengan modul**.
+
