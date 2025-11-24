@@ -131,3 +131,15 @@ Tampilan Registrasi juga belum ditampilkan karena akan dikonfigurasi menggunakan
 - Fitur delete masih UI-only (belum menghapus data secara real karena belum menggunakan database/API).
 
 ---
+
+# 🧩 7. Halaman Logout (Drawer)
+
+![Logout](assets/Logout-Screenshot%202025-11-24%20211346.png)
+
+### Penjelasan  
+- Menu Logout berada pada Drawer sebelah kiri halaman List Produk.  
+- Saat menu Logout ditekan:
+  - Aplikasi akan melakukan `Navigator.pushReplacement()` untuk kembali ke halaman **Login Una**.
+  - Tidak menyisakan halaman sebelumnya di stack.
+- Fitur Logout masih UI-only karena autentikasi belum dikoneksikan dengan API.
+- Logout dirancang sesuai modul: sederhana, langsung kembali ke layar Login.
